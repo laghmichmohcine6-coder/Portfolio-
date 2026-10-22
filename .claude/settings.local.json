@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(vercel ls:*)"
+      "Bash(vercel ls:*)",
+      "Bash(python3:*)",
+      "Bash(node:*)",
+      "Bash(awk:*)"
     ]
   }
 }
