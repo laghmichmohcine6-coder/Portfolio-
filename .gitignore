@@ -1,0 +1,11 @@
+node_modules/
+screenshot.mjs
+img/goalpilot-ai (1).webp
+
+# Temporary audit screenshots
+audit-*.png
+real-*.png
+sec-*.png
+final-*.png
+v-*.png
+form-*.png
