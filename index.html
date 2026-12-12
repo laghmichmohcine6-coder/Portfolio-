@@ -1332,7 +1332,7 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
     .proj-hdr {
       text-align: center;
-      margin-bottom: 44px
+      margin-bottom: 28px
     }
 
     .proj-hdr h2 {
@@ -1409,6 +1409,46 @@
       object-position: center top
     }
 
+    .pimg-goalpilot {
+      object-position: center top
+    }
+
+    .pimg-serviceflow {
+      object-position: center top
+    }
+
+    .pimg-darzafran {
+      object-position: center top
+    }
+
+    .pimg-luxurygifts {
+      object-position: center top
+    }
+
+    /* PetMarket — no screenshot available */
+    .pno-screenshot {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--bg2);
+    }
+    .pno-screenshot svg {
+      width: 28px;
+      height: 28px;
+      opacity: .3;
+      color: var(--text)
+    }
+    .pno-screenshot span {
+      font-size: 10px;
+      color: var(--text3);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .04em
+    }
+
     .pcard-body {
       padding: 16px 18px
     }
@@ -1480,6 +1520,54 @@
       font-size: 10px;
       color: var(--text3);
       font-family: 'DM Mono', monospace;
+    }
+
+    /* Project filter bar */
+    .pfilter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .pflt-btn {
+      padding: 7px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border2);
+      background: transparent;
+      font-size: 12px;
+      font-family: 'Satoshi', sans-serif;
+      font-weight: 500;
+      color: var(--text3);
+      cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .pflt-btn:hover {
+      border-color: var(--border3);
+      color: var(--text);
+      background: var(--bg2);
+    }
+    .pflt-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    /* Private project label */
+    .p-priv {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      font-size: 9px;
+      font-family: 'DM Mono', monospace;
+      color: var(--text3);
+      letter-spacing: .04em;
+      flex-shrink: 0;
     }
 
     /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -3333,7 +3421,7 @@
         </div>
         <div class="h-stats">
           <div>
-            <div class="stn"><span data-cnt="5">0</span><sup>+</sup></div>
+            <div class="stn"><span data-cnt="11">0</span><sup>+</sup></div>
             <div class="stl" data-i18n="hero.statProjects">Projects</div>
           </div>
           <div>
@@ -3443,6 +3531,7 @@
       <div class="s-tag" style="justify-content:center" data-i18n="projects.tag">Featured Projects</div>
       <h2 data-i18n="projects.heading">Things I've shipped</h2>
     </div>
+    <div class="pfilter" id="pfilter"></div>
     <div class="pg" id="pgrid"></div>
   </section>
 
@@ -3483,7 +3572,7 @@
         <div class="tl-t" data-i18n="experience.title">Personal &amp; Academic Projects</div>
         <div class="tl-s" data-i18n="experience.sub">Self-directed · Tangier, Morocco</div>
         <ul class="tl-list">
-          <li data-i18n="experience.li1">Built and deployed 5+ web and mobile projects across the full stack</li>
+          <li data-i18n="experience.li1">Built and deployed 11+ web and mobile projects across the full stack</li>
           <li data-i18n="experience.li2">Designed responsive interfaces optimized for desktop and mobile</li>
           <li data-i18n="experience.li3">Built secure authentication with OTP, PIN codes, and QR code systems</li>
           <li data-i18n="experience.li4">Created admin dashboards for user management and analytics</li>
@@ -3629,7 +3718,7 @@
           about: {
             tag: "About me",
             heading: "A developer who<br>ships real things.",
-            p1: "I'm Mohcine, 21, studying Software Development at Institut CIEL in Tangier. Since 2023 I've been building web and mobile apps — not just to learn, but to <strong>solve real problems</strong>.",
+            p1: "I'm Mohcine, 22, studying Software Development at Institut CIEL in Tangier. Since 2023 I've been building web and mobile apps — not just to learn, but to <strong>solve real problems</strong>.",
             p2: "Comfortable across the full stack. I can design a clean React interface, wire it to a PHP &amp; MySQL backend, and ship it live. I like projects where the product actually matters.",
             p3: "Looking for an internship in Morocco where I can join a real team, contribute meaningfully, and keep growing fast.",
             card1t: "Fast learner", card1d: "Picked up React Native, Android, and MongoDB on top of my core stack. New tech doesn't slow me down.",
@@ -3643,12 +3732,14 @@
           },
           projects: {
             tag: "Featured Projects", heading: "Things I've shipped",
-            modalAbout: "About this project", modalStack: "Tech Stack", liveDemo: "Live demo", ariaLabel: "View {name} project details"
+            modalAbout: "About this project", modalStack: "Tech Stack", liveDemo: "Live demo", ariaLabel: "View {name} project details",
+            filterAll: "All", filterFrontend: "Frontend", filterFullStack: "Full Stack", filterReact: "React",
+            privateLabel: "Private"
           },
           experience: {
             tag: "Experience", heading: "What I've built",
             date: "2023 — Present", title: "Personal &amp; Academic Projects", sub: "Self-directed · Tangier, Morocco",
-            li1: "Built and deployed 5+ web and mobile projects across the full stack",
+            li1: "Built and deployed 11+ web and mobile projects across the full stack",
             li2: "Designed responsive interfaces optimized for desktop and mobile",
             li3: "Built secure authentication with OTP, PIN codes, and QR code systems",
             li4: "Created admin dashboards for user management and analytics",
@@ -3703,12 +3794,14 @@
           },
           projects: {
             tag: "Projets phares", heading: "Mes réalisations",
-            modalAbout: "À propos du projet", modalStack: "Stack technique", liveDemo: "Démo en ligne", ariaLabel: "Voir les détails du projet {name}"
+            modalAbout: "À propos du projet", modalStack: "Stack technique", liveDemo: "Démo en ligne", ariaLabel: "Voir les détails du projet {name}",
+            filterAll: "Tous", filterFrontend: "Frontend", filterFullStack: "Full Stack", filterReact: "React",
+            privateLabel: "Privé"
           },
           experience: {
             tag: "Expérience", heading: "Ce que j'ai réalisé",
             date: "2023 — Présent", title: "Projets Personnels &amp; Académiques", sub: "Autodidacte · Tanger, Maroc",
-            li1: "Développé et déployé 5+ projets web et mobiles sur toute la stack",
+            li1: "Développé et déployé 11+ projets web et mobiles sur toute la stack",
             li2: "Conçu des interfaces responsives optimisées pour desktop et mobile",
             li3: "Mis en place des authentifications sécurisées avec OTP, codes PIN et systèmes QR",
             li4: "Créé des tableaux de bord admin pour la gestion des utilisateurs et les statistiques",
@@ -3759,10 +3852,16 @@
           const cat = card.querySelector('.sk-cat');
           if (cat && skills[i]) cat.textContent = (T.skills.cats[skills[i].c] || skills[i].c);
         });
-        document.querySelectorAll('.pcard').forEach((card, i) => {
+        document.querySelectorAll('.pcard').forEach(card => {
+          const i = parseInt(card.dataset.idx);
           const d = card.querySelector('.pcard-desc');
-          if (d && projects[i]) d.textContent = (projects[i][lang] || projects[i].en).desc;
-          if (projects[i]) card.setAttribute('aria-label', T.projects.ariaLabel.replace('{name}', projects[i].name));
+          if (d && !isNaN(i) && projects[i]) d.textContent = (projects[i][lang] || projects[i].en).desc;
+          if (!isNaN(i) && projects[i]) card.setAttribute('aria-label', T.projects.ariaLabel.replace('{name}', projects[i].name));
+        });
+        const _ft = T.projects;
+        document.querySelectorAll('.pflt-btn').forEach(btn => {
+          const lmap = { all: _ft.filterAll, frontend: _ft.filterFrontend, fullstack: _ft.filterFullStack, react: _ft.filterReact };
+          if (lmap[btn.dataset.filter]) btn.textContent = lmap[btn.dataset.filter];
         });
         if (currentWords !== T.hero.words) {
           currentWords = T.hero.words;
@@ -3964,62 +4063,244 @@
       /* ─── PROJECTS ─── */
       const projects = [
         {
-          name: 'TangierCart', url: 'tangiercart.vercel.app', gh: 'github.com/laghmichmohcine6-coder',
-          en: { desc: 'Mobile & web app for managing digital cards — OTP login, PIN auth, admin dashboard, QR scanning.', full: 'A full-stack system for managing digital identity cards. Built with React Native and PHP/MySQL. Features OTP verification, PIN authentication, an admin dashboard for user management, and a QR code scanning system.' },
-          fr: { desc: 'Application mobile & web pour gérer des cartes numériques — connexion OTP, PIN, tableau de bord admin, scan QR.', full: "Un système full-stack pour gérer des cartes d'identité numériques. Développé avec React Native et PHP/MySQL. Inclut la vérification OTP, l'authentification PIN, un tableau de bord admin et un système de scan QR." },
+          name: 'TangierCart',
+          url: 'tangiercart.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/TangierCart',
+          private: true,
+          category: ['fullstack', 'react'],
+          en: {
+            desc: 'Full-stack mobile & web app for digital card management — OTP login, PIN auth, admin dashboard, and QR scanning.',
+            full: 'A full-stack system for managing digital identity cards. Built with React Native for mobile and PHP/MySQL on the backend. Features OTP verification, PIN authentication, an admin dashboard for user management, and a QR code scanning system for quick identity checks.'
+          },
+          fr: {
+            desc: 'Application mobile & web full-stack pour la gestion de cartes numériques — OTP, PIN, dashboard admin, scan QR.',
+            full: "Un système full-stack pour gérer des cartes d'identité numériques. Développé avec React Native pour le mobile et PHP/MySQL côté serveur. Inclut la vérification OTP, l'authentification PIN, un tableau de bord admin pour la gestion des utilisateurs et un système de scan QR."
+          },
           tags: ['React Native', 'PHP', 'MySQL', 'JavaScript', 'QR Code'],
           img: 'img/TangierCart.PNG', imgCls: 'pimg-tangiercart'
         },
         {
-          name: 'GYMCOO', url: 'gymcoo.vercel.app', gh: 'github.com/laghmichmohcine6-coder',
-          en: { desc: 'Fitness platform with user management, profiles, and PHP/MySQL backend for dynamic data.', full: 'A responsive fitness web platform with a complete user lifecycle — sign up, login, and profile editing. Connects to a PHP and MySQL backend for real-time dynamic data.' },
-          fr: { desc: 'Plateforme fitness avec gestion des utilisateurs, profils et backend PHP/MySQL pour des données dynamiques.', full: "Une plateforme web fitness responsive avec un cycle utilisateur complet — inscription, connexion et modification du profil. Connectée à un backend PHP et MySQL pour des données dynamiques en temps réel." },
+          name: 'GYMCOO',
+          url: 'gymcoo.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/GYMCOO',
+          private: true,
+          category: ['fullstack'],
+          en: {
+            desc: 'Fitness platform with complete user lifecycle — registration, login, profile editing, PHP/MySQL backend.',
+            full: 'A responsive fitness web platform with a complete user lifecycle — registration, login, and profile management. Connects to a PHP and MySQL backend for real-time dynamic data, with a clean interface built for fitness enthusiasts.'
+          },
+          fr: {
+            desc: 'Plateforme fitness avec cycle utilisateur complet — inscription, connexion, profil, backend PHP/MySQL.',
+            full: "Une plateforme web fitness responsive avec un cycle utilisateur complet — inscription, connexion et gestion du profil. Connectée à un backend PHP et MySQL pour des données dynamiques en temps réel, avec une interface soignée pour les passionnés de fitness."
+          },
           tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
           img: 'img/GYMCOO.PNG', imgCls: 'pimg-gymcoo'
         },
         {
-          name: 'StudySphere', url: 'studify-azure.vercel.app', gh: 'github.com/laghmichmohcine6-coder',
-          en: { desc: 'Collaborative student platform — study groups, resource sharing, built in a team with Git.', full: 'A collaborative platform for students to form study groups, share resources, and manage events. Built in a team environment using Git for version control and collaborative workflows.' },
-          fr: { desc: "Plateforme collaborative pour étudiants — groupes d'étude, partage de ressources, développée en équipe avec Git.", full: "Une plateforme collaborative pour les étudiants pour former des groupes d'étude, partager des ressources et gérer des événements. Développée en équipe avec Git pour le contrôle de version." },
-          tags: ['HTML', 'CSS', 'JavaScript', 'Git', 'Team'],
+          name: 'StudySphere',
+          url: 'studify-azure.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/Studify',
+          private: false,
+          category: ['frontend'],
+          en: {
+            desc: 'Collaborative student platform — study groups, resource sharing, events management, built with Git.',
+            full: 'A collaborative platform for students to form study groups, share resources, and manage events. Features a full multi-page site with courses, help centre, pricing, and community features. Built in a team environment using Git for version control and collaborative workflows.'
+          },
+          fr: {
+            desc: "Plateforme collaborative étudiante — groupes d'étude, partage de ressources, gestion d'événements, avec Git.",
+            full: "Une plateforme collaborative pour les étudiants pour former des groupes d'étude, partager des ressources et gérer des événements. Site multi-pages complet avec cours, centre d'aide, tarification et fonctionnalités communautaires. Développée en équipe avec Git."
+          },
+          tags: ['HTML', 'CSS', 'JavaScript', 'Git'],
           img: 'img/studify.PNG', imgCls: 'pimg-studysphere'
         },
         {
-          name: 'SkillCrafter', url: 'skill-crafter-omega.vercel.app', gh: 'github.com/laghmichmohcine6-coder',
-          en: { desc: 'Modern frontend project with polished UI design and smooth JavaScript interactions.', full: 'A polished frontend application showcasing clean UI design principles, animated components, and a refined user experience across all screen sizes.' },
-          fr: { desc: "Projet frontend moderne avec un design UI soigné et des interactions JavaScript fluides.", full: "Une application frontend soignée mettant en valeur des principes de design UI propres, des composants animés et une expérience utilisateur raffinée sur toutes les tailles d'écran." },
-          tags: ['JavaScript', 'CSS', 'React', 'UI Design'],
+          name: 'SkillCrafters',
+          url: 'skill-crafter-omega.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/SkillCrafter',
+          private: false,
+          category: ['frontend'],
+          en: {
+            desc: 'Learning platform connecting learners with industry skills — courses catalog, authentication, and a personalized dashboard.',
+            full: 'SkillCrafters connects motivated learners with industry-grade skills and direct employment pathways. Features a landing page, a course catalog with track filtering (Languages, Programming, Marketing, UI/UX, Data), an authenticated user dashboard, and a login/register modal. Built with HTML, CSS, and JavaScript with a custom design system including a progress loader and scroll animations.'
+          },
+          fr: {
+            desc: "Plateforme d'apprentissage reliant apprenants et compétences professionnelles — cours, authentification, tableau de bord.",
+            full: "SkillCrafters connecte les apprenants motivés aux compétences professionnelles et aux débouchés directs. Inclut une page d'accueil, un catalogue de cours avec filtrage par filière (Langues, Programmation, Marketing, UI/UX, Data), un tableau de bord utilisateur authentifié et une modale d'inscription/connexion. Développé avec HTML, CSS et JavaScript avec un système de design personnalisé."
+          },
+          tags: ['HTML', 'CSS', 'JavaScript', 'UI Design'],
           img: 'img/skillcrafters.PNG', imgCls: 'pimg-skillcrafter'
         },
         {
-          name: 'TéléTravail', url: 'teletravail-final.vercel.app', gh: 'github.com/laghmichmohcine6-coder',
-          en: { desc: 'Remote work platform for managing telework requests, schedules, and team coordination.', full: 'A telework management platform enabling employees to submit requests, view schedules, and coordinate with teams. Focused on usability and workflow efficiency.' },
-          fr: { desc: "Plateforme de télétravail pour gérer les demandes, les plannings et la coordination d'équipe.", full: "Une plateforme de gestion du télétravail permettant aux employés de soumettre des demandes, consulter les plannings et coordonner avec les équipes. Axée sur la facilité d'utilisation et l'efficacité des flux de travail." },
-          tags: ['HTML', 'CSS', 'JavaScript', 'PHP'],
+          name: 'TéléTravail',
+          url: 'teletravail-final.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/Teletravail_final',
+          private: false,
+          category: ['frontend', 'react'],
+          en: {
+            desc: 'Premium remote work SaaS built with React 18 & Tailwind CSS — job listings, dual-role auth, animated UI.',
+            full: 'A production-quality SaaS frontend for a remote work platform connecting talent with companies. Built with React 18, Vite 5, Tailwind CSS 3, Framer Motion 11 for animations, and React Router 6 for client-side navigation. Features a landing page, job listings with detail pages, user and company dashboards, and a full authentication flow with separate sign-up paths for talent and companies.'
+          },
+          fr: {
+            desc: 'SaaS de télétravail premium avec React 18 & Tailwind CSS — offres d\'emploi, auth double-rôle, UI animée.',
+            full: "Un frontend SaaS de qualité production pour une plateforme de télétravail connectant talents et entreprises. Développé avec React 18, Vite 5, Tailwind CSS 3, Framer Motion 11 et React Router 6. Inclut une page d'accueil, des offres d'emploi avec pages de détails, des tableaux de bord utilisateur et entreprise, et un flux d'authentification complet avec parcours d'inscription séparés."
+          },
+          tags: ['React 18', 'Vite', 'Tailwind CSS', 'Framer Motion'],
           img: 'img/Teletravail.PNG', imgCls: 'pimg-teletravail'
         },
         {
-          name: 'Tangier Furnish', url: 'tangier-furnish-v1.vercel.app', gh: 'github.com/laghmichmohcine6-coder',
-          en: { desc: 'E-commerce furniture showcase with product listings, filtering, and modern shopping UI.', full: 'An e-commerce furniture showcase for the Tangier market featuring product listings, category filtering, clean shopping cards, and smooth hover interactions.' },
-          fr: { desc: "Vitrine e-commerce de meubles avec listes de produits, filtrage et interface shopping moderne.", full: "Une vitrine e-commerce de meubles pour le marché de Tanger avec des listes de produits, un filtrage par catégorie, des cartes shopping soignées et des interactions hover fluides." },
+          name: 'Tangier Furnish',
+          url: 'tangier-furnish-v1.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/TangierFurnish',
+          private: true,
+          category: ['frontend'],
+          en: {
+            desc: 'E-commerce furniture showcase with product listings, category filtering, and a premium shopping interface.',
+            full: 'An e-commerce furniture showcase for the Tangier market featuring product listings, category filtering, clean shopping cards, and smooth hover interactions. Focused on a premium shopping experience with a fully responsive design across all screen sizes.'
+          },
+          fr: {
+            desc: 'Vitrine e-commerce mobilier avec listes de produits, filtrage par catégorie et interface shopping premium.',
+            full: "Une vitrine e-commerce de meubles pour le marché de Tanger avec des listes de produits, un filtrage par catégorie, des cartes shopping soignées et des interactions hover fluides. Axée sur une expérience shopping premium avec un design entièrement responsive sur tous les appareils."
+          },
           tags: ['HTML', 'CSS', 'JavaScript', 'E-commerce'],
           img: 'img/Tangierfurnish.PNG', imgCls: 'pimg-tangierfurnish'
         },
+        {
+          name: 'GoalPilot AI',
+          url: 'goalpilot-ai-seven.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/GoalpilotAI',
+          private: true,
+          category: ['fullstack', 'react'],
+          en: {
+            desc: 'AI-powered goal tracking platform — set objectives, get intelligent suggestions, and monitor progress with a productivity dashboard.',
+            full: 'GoalPilot AI is a full-stack productivity platform that combines goal management with AI-driven suggestions. Built with React and TypeScript on the frontend, backed by an Express + Prisma + MySQL API. Features a structured goal-setting flow, progress tracking dashboard, and AI-powered recommendations. Currently at MVP stage.'
+          },
+          fr: {
+            desc: 'Plateforme de suivi d\'objectifs propulsée par l\'IA — définissez vos objectifs, obtenez des suggestions intelligentes et suivez vos progrès.',
+            full: "GoalPilot AI est une plateforme de productivité full-stack combinant gestion d'objectifs et suggestions basées sur l'IA. Développé avec React et TypeScript côté frontend, et un backend Express + Prisma + MySQL. Inclut un flux de définition d'objectifs structuré, un tableau de bord de suivi et des recommandations IA. Actuellement au stade MVP."
+          },
+          tags: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Prisma', 'MySQL'],
+          img: 'img/goalpilot-ai.webp', imgCls: 'pimg-goalpilot'
+        },
+        {
+          name: 'ServiceFlow Pro',
+          url: 'serviceflow-pro-iota.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/ServiceFlow-Pro',
+          private: true,
+          category: ['fullstack', 'react'],
+          en: {
+            desc: 'Business service management platform — job scheduling, client management, technician dispatch, with Playwright end-to-end testing.',
+            full: 'ServiceFlow Pro is a business operations platform for managing service-based workflows. Built with React on the frontend and a Node.js + Express + MySQL (Knex) backend. Features job scheduling, client management, technician dispatch, and comprehensive end-to-end testing with Playwright. Currently at Release Candidate stage.'
+          },
+          fr: {
+            desc: 'Plateforme de gestion de services — planification, gestion clients, dispatch techniciens, tests E2E avec Playwright.',
+            full: "ServiceFlow Pro est une plateforme d'opérations métier pour gérer les flux de travail de services. Développé avec React côté frontend et un backend Node.js + Express + MySQL (Knex). Inclut la planification des interventions, la gestion des clients, le dispatch des techniciens et des tests de bout en bout avec Playwright. Actuellement au stade Release Candidate."
+          },
+          tags: ['React', 'Node.js', 'Express', 'MySQL', 'Playwright'],
+          img: 'img/serviceflow-pro.webp', imgCls: 'pimg-serviceflow'
+        },
+        {
+          name: 'Dar Zafran',
+          url: 'dar-zafran-restaurant.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/DAR-ZAFRAN',
+          private: true,
+          category: ['frontend'],
+          en: {
+            desc: 'Premium restaurant website with multilingual support (AR / FR / EN), GSAP animations, full menu, and an elegant gallery.',
+            full: 'Dar Zafran is a premium restaurant website featuring immersive GSAP-powered animations, a trilingual interface (Arabic, French, English), a full menu presentation, gallery section, and a reservation-ready contact form. Fully responsive and optimized for a luxury dining experience across all devices.'
+          },
+          fr: {
+            desc: 'Site restaurant premium — multilingue (AR / FR / EN), animations GSAP, menu complet et galerie élégante.',
+            full: "Dar Zafran est un site web de restaurant premium avec des animations GSAP immersives, une interface trilingue (arabe, français, anglais), une présentation complète du menu, une galerie et un formulaire de contact. Entièrement responsive et optimisé pour une expérience gastronomique premium sur tous les appareils."
+          },
+          tags: ['HTML', 'CSS', 'JavaScript', 'GSAP'],
+          img: 'img/dar-zafran.webp', imgCls: 'pimg-darzafran'
+        },
+        {
+          name: 'Luxury Gifts',
+          url: 'luxury-gifts-ivory.vercel.app',
+          gh: 'github.com/laghmichmohcine6-coder/luxury-gifts',
+          private: true,
+          category: ['fullstack', 'react'],
+          en: {
+            desc: 'Full-stack luxury gift e-commerce — secure JWT auth, Cloudinary media management, product catalog, and smooth checkout.',
+            full: 'Luxury Gifts is a full-stack e-commerce platform for luxury gift products. Built with React on the frontend and Express + MySQL on the backend, with JWT authentication for secure sessions and Cloudinary for image hosting and management. Features a curated product catalog, secure user authentication, and an elegant premium shopping experience.'
+          },
+          fr: {
+            desc: 'E-commerce de cadeaux de luxe full-stack — auth JWT, gestion médias Cloudinary, catalogue produits et paiement élégant.',
+            full: "Luxury Gifts est une plateforme e-commerce full-stack pour les cadeaux de luxe. Développé avec React côté frontend et Express + MySQL côté serveur, avec authentification JWT et Cloudinary pour la gestion des images. Inclut un catalogue produits soigné, une authentification sécurisée et une expérience shopping premium."
+          },
+          tags: ['React', 'Express', 'MySQL', 'JWT', 'Cloudinary'],
+          img: 'img/luxury-gifts.webp', imgCls: 'pimg-luxurygifts'
+        },
+        {
+          name: 'PetMarket',
+          url: 'petmarket-steel.vercel.app',
+          gh: 'github.com/realmellouk/pet',
+          private: false,
+          category: ['fullstack', 'react'],
+          en: {
+            desc: 'Full-stack pet marketplace built collaboratively — product listings, cart, React frontend, Zustand state management, Express + MySQL backend.',
+            full: 'PetMarket is a full-stack pet products marketplace developed in collaboration with a friend. Built with React for the frontend, Zustand for lightweight state management, and an Express + MySQL backend. Features product listings, a shopping cart, and a clean marketplace interface.'
+          },
+          fr: {
+            desc: 'Marketplace d\'animaux full-stack développée en collaboration — listings produits, panier React, Zustand, backend Express + MySQL.',
+            full: "PetMarket est une marketplace de produits pour animaux full-stack développée en collaboration avec un ami. Construit avec React pour le frontend, Zustand pour la gestion d'état, et un backend Express + MySQL. Inclut des listes de produits, un panier d'achats et une interface soignée."
+          },
+          tags: ['React', 'Express', 'MySQL', 'Zustand'],
+          img: 'img/Pet.PNG', imgCls: 'pimg-petmarket'
+        },
       ];
       const pgrid = document.getElementById('pgrid');
+
+      /* ─── PROJECT FILTERS ─── */
+      const pfilterEl = document.getElementById('pfilter');
+      let currentFilter = 'all';
+      const filterDefs = [
+        { key: 'all',       labelKey: 'filterAll' },
+        { key: 'frontend',  labelKey: 'filterFrontend' },
+        { key: 'fullstack', labelKey: 'filterFullStack' },
+        { key: 'react',     labelKey: 'filterReact' },
+      ];
+      filterDefs.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'pflt-btn' + (f.key === 'all' ? ' active' : '');
+        btn.textContent = _T().projects[f.labelKey];
+        btn.dataset.filter = f.key;
+        btn.addEventListener('click', () => {
+          currentFilter = f.key;
+          document.querySelectorAll('.pflt-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f.key));
+          document.querySelectorAll('.pcard').forEach(card => {
+            const cats = (card.dataset.cats || '').split(',');
+            card.style.display = (f.key === 'all' || cats.includes(f.key)) ? '' : 'none';
+          });
+        });
+        pfilterEl.appendChild(btn);
+      });
 
       function openModal(p) {
         const _mp = (p[currentLang] || p.en);
         document.getElementById('mtitle').textContent = p.name;
         const mprev = document.getElementById('mprev');
         mprev.style.background = '';
-        mprev.innerHTML = `<img src="${p.img}" alt="${p.name} screenshot" style="width:100%;height:100%;object-fit:cover;display:block">`;
+        if (p.noImg) {
+          mprev.innerHTML = `<div class="pno-screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>No screenshot available</span></div>`;
+        } else {
+          mprev.innerHTML = `<img src="${p.img}" alt="${p.name} screenshot" style="width:100%;height:100%;object-fit:cover;display:block">`;
+        }
         document.getElementById('mdesc').textContent = _mp.full;
         document.getElementById('mtags').innerHTML = p.tags.map(t => `<span class="ptag">${t}</span>`).join('');
         const mBtnStyle = isMobile ? 'font-size:13px;padding:13px 20px;width:100%;justify-content:center;min-height:48px' : 'font-size:12px;padding:10px 20px';
-        document.getElementById('macts').innerHTML = `
-    <a href="https://${p.url}" target="_blank" rel="noopener" class="btn-black" style="${mBtnStyle}">${_T().projects.liveDemo}</a>
-    <a href="https://${p.gh}" target="_blank" rel="noopener" class="btn-ghost" style="${mBtnStyle}">GitHub</a>`;
+        let modalBtns;
+        if (p.noDemo) {
+          modalBtns = `<a href="${p.gh.startsWith('http') ? p.gh : 'https://' + p.gh}" target="_blank" rel="noopener noreferrer" class="btn-black" style="${mBtnStyle}">View on GitHub</a>`;
+        } else {
+          const ghBtn = p.private
+            ? `<span class="btn-ghost p-priv" style="${mBtnStyle};cursor:default">${_T().projects.privateLabel}</span>`
+            : `<a href="https://${p.gh}" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="${mBtnStyle}">GitHub</a>`;
+          modalBtns = `<a href="https://${p.url}" target="_blank" rel="noopener noreferrer" class="btn-black" style="${mBtnStyle}">${_T().projects.liveDemo}</a>
+    ${ghBtn}`;
+        }
+        document.getElementById('macts').innerHTML = modalBtns;
         document.getElementById('modal').classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -4034,18 +4315,29 @@
         el.setAttribute('tabindex', '0');
         el.setAttribute('role', 'button');
         el.setAttribute('aria-label', _T().projects.ariaLabel.replace('{name}', p.name));
+        el.dataset.idx = i;
+        el.dataset.cats = (p.category || []).join(',');
         const isFirst = i === 0;
         const _pd = (p[currentLang] || p.en);
+        const ghCardBtn = p.private
+          ? `<span class="pb-btn p-priv" title="${_T().projects.privateLabel}" style="font-size:9px;padding:0 7px;width:auto">${_T().projects.privateLabel}</span>`
+          : `<a href="${p.gh.startsWith('http') ? p.gh : 'https://' + p.gh}" target="_blank" rel="noopener noreferrer" class="pb-btn" title="GitHub" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>`;
+        const liveCardBtn = p.noDemo
+          ? ''
+          : `<a href="https://${p.url}" target="_blank" rel="noopener noreferrer" class="pb-btn" title="Live site" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`;
+        const previewHtml = p.noImg
+          ? `<div class="pno-screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>No screenshot</span></div>`
+          : `<img class="pcard-img ${p.imgCls}" src="${p.img}" alt="${p.name} screenshot" loading="${isFirst ? 'eager' : 'lazy'}"${isFirst ? ' fetchpriority="high"' : ''} decoding="async" draggable="false">`;
         el.innerHTML = `
     <div class="pcard-prev">
-      <img class="pcard-img ${p.imgCls}" src="${p.img}" alt="${p.name} screenshot" loading="${isFirst ? 'eager' : 'lazy'}"${isFirst ? ' fetchpriority="high"' : ''} decoding="async" draggable="false">
+      ${previewHtml}
     </div>
     <div class="pcard-body">
       <div class="pcard-row">
         <div class="pcard-t">${p.name}</div>
         <div class="pcard-btns">
-          <a href="https://${p.url}" target="_blank" rel="noopener" class="pb-btn" title="Live site" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-          <a href="https://${p.gh}" target="_blank" rel="noopener" class="pb-btn" title="GitHub" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+          ${liveCardBtn}
+          ${ghCardBtn}
         </div>
       </div>
       <p class="pcard-desc">${_pd.desc}</p>
