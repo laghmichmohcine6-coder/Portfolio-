@@ -4578,43 +4578,50 @@
       document.querySelectorAll('[data-cnt]').forEach(el => cO.observe(el));
 
       /* ─── CV DOWNLOAD MODAL ─── */
-      const cvBtn = document.getElementById('cvbtn');
-      const cvModal = document.getElementById('cvModal');
-      const cvModalClose = document.getElementById('cvModalClose');
+      /* Modal HTML lives after this script tag, so defer all getElementById
+         calls until DOMContentLoaded guarantees the full DOM is available. */
+      (function initCvModal() {
+        function setup() {
+          const cvBtn = document.getElementById('cvbtn');
+          const cvModal = document.getElementById('cvModal');
+          const cvModalClose = document.getElementById('cvModalClose');
+          if (!cvBtn || !cvModal || !cvModalClose) return;
 
-      function openCvModal() {
-        cvModal.classList.add('open');
-        cvModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        setTimeout(() => cvModalClose.focus(), 50);
-      }
+          function openCvModal() {
+            cvModal.classList.add('open');
+            cvModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => cvModalClose.focus(), 50);
+          }
 
-      function closeCvModal() {
-        cvModal.classList.remove('open');
-        cvModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        cvBtn.focus();
-      }
+          function closeCvModal() {
+            cvModal.classList.remove('open');
+            cvModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            cvBtn.focus();
+          }
 
-      cvBtn.addEventListener('click', openCvModal);
-
-      cvModalClose.addEventListener('click', closeCvModal);
-
-      cvModal.addEventListener('click', (e) => {
-        if (e.target === cvModal) closeCvModal();
-      });
-
-      cvModal.querySelectorAll('.cv-modal-opt').forEach(opt => {
-        opt.addEventListener('click', () => {
-          showToast(_T().contact.toastDownload, 'success');
-          setTimeout(closeCvModal, 350);
-        });
-      });
-
-      /* Escape key closes CV modal */
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && cvModal.classList.contains('open')) closeCvModal();
-      });
+          cvBtn.addEventListener('click', openCvModal);
+          cvModalClose.addEventListener('click', closeCvModal);
+          cvModal.addEventListener('click', (e) => {
+            if (e.target === cvModal) closeCvModal();
+          });
+          cvModal.querySelectorAll('.cv-modal-opt').forEach(opt => {
+            opt.addEventListener('click', () => {
+              showToast(_T().contact.toastDownload, 'success');
+              setTimeout(closeCvModal, 350);
+            });
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && cvModal.classList.contains('open')) closeCvModal();
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', setup);
+        } else {
+          setup();
+        }
+      })();
 
       /* ─── EMAIL LINK ─── */
       const emlEl = document.getElementById('emlnk');
