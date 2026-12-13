@@ -77,7 +77,6 @@
     .btn-send,
     .mob-menu-btn,
     .mob-nav-link,
-    .mob-nav-cv,
     .mob-nav-close {
       touch-action: manipulation;
     }
@@ -1622,6 +1621,14 @@
       object-position: center top
     }
 
+    .pimg-petmarket {
+      object-position: center top
+    }
+
+    .pimg-falah {
+      object-position: center top
+    }
+
     /* PetMarket — no screenshot available */
     .pno-screenshot {
       width: 100%;
@@ -2621,28 +2628,6 @@
       margin: 8px 0;
     }
 
-    .mob-nav-cv {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      border-radius: 10px;
-      background: var(--text);
-      color: var(--bg);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      letter-spacing: .01em;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
-      margin-top: 8px;
-      min-height: 52px;
-    }
-
-    .mob-nav-cv svg {
-      width: 13px;
-      height: 13px
-    }
-
     /* ── Mobile CV download group ── */
     .mob-cv-group {
       margin-top: 8px
@@ -2780,8 +2765,8 @@
       .photo-clk {
         position: static;
         transform: none;
-        margin-top: 14px;
-        display: inline-block
+        margin: 8px auto 0;
+        display: block
       }
 
       footer {
@@ -2793,7 +2778,11 @@
       /* Photo orbit — tablet scale */
       .photo-orbit {
         width: 300px;
-        height: 300px
+        flex-direction: column;
+        align-items: center;
+        padding-top: 21px;
+        height: auto;
+        min-height: 300px
       }
 
       .photo-frame {
@@ -3955,6 +3944,7 @@
         <div class="sk-card">Tailwind CSS</div><div class="sk-card">Python</div><div class="sk-card">Laravel</div>
         <div class="sk-card">GSAP</div><div class="sk-card">Zustand</div><div class="sk-card">JWT</div>
         <div class="sk-card">Playwright</div><div class="sk-card">HTML &amp; CSS</div><div class="sk-card">Linux</div>
+        <div class="sk-card">C / C++</div><div class="sk-card">Android</div>
       </div>
     </noscript>
   </section>
@@ -4271,7 +4261,7 @@
           about: {
             tag: "À propos",
             heading: "Un développeur qui<br>livre de vrais projets.",
-            p1: "Je m'appelle Mohcine, 22 ans, formé en Développement Logiciel à l'Institut CIEL de Tanger (Bac+2, promotion 2026). Depuis 2023, je construis des applications web et mobiles — pas seulement pour apprendre, mais pour <strong>résoudre de vrais problèmes</strong>.",
+            p1: "Je m'appelle Mohcine, 21 ans, formé en Développement Logiciel à l'Institut CIEL de Tanger (Bac+2, promotion 2026). Depuis 2023, je construis des applications web et mobiles — pas seulement pour apprendre, mais pour <strong>résoudre de vrais problèmes</strong>.",
             p2: "À l'aise sur toute la stack. Je peux concevoir une interface React propre, la connecter à un backend PHP &amp; MySQL, et la déployer en production. J'aime les projets où le produit compte vraiment.",
             p3: "À la recherche d'un poste de développeur junior au Maroc pour rejoindre une vraie équipe, contribuer concrètement et continuer à progresser.",
             card1t: "Apprentissage rapide", card1d: "J'ai intégré React Native, Android et MongoDB en plus de ma stack principale. Les nouvelles technologies ne me freinent pas.",
@@ -4444,7 +4434,7 @@
       }
       if (mobMenuBtn) mobMenuBtn.addEventListener('click', openMobNav);
       if (mobNavClose) mobNavClose.addEventListener('click', closeMobNav);
-      document.querySelectorAll('.mob-nav-link, .mob-nav-cv, .mob-cv-opt').forEach(l => l.addEventListener('click', closeMobNav));
+      document.querySelectorAll('.mob-nav-link, .mob-cv-opt').forEach(l => l.addEventListener('click', closeMobNav));
       mobNav && mobNav.addEventListener('click', e => { if (e.target === mobNav) closeMobNav(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobNav && mobNav.classList.contains('open')) closeMobNav(); });
 
@@ -4884,11 +4874,12 @@
         document.getElementById('macts').innerHTML = modalBtns;
         document.getElementById('modal').classList.add('open');
         document.body.style.overflow = 'hidden';
+        setTimeout(() => { const mcls = document.getElementById('mcls'); if (mcls) mcls.focus(); }, 50);
       }
       function closeModal() { document.getElementById('modal').classList.remove('open'); document.body.style.overflow = ''; }
       document.getElementById('mcls').addEventListener('click', closeModal);
       document.getElementById('modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('modal').classList.contains('open')) closeModal(); });
 
       projects.forEach((p, i) => {
         const el = document.createElement('div');
@@ -5077,7 +5068,7 @@
       if (!gl) return;
       var depthImg = new Image();
       depthImg.onload = function () { buildEffect(gl, canvas, frame, photoImg, depthImg); };
-      // onerror: static img remains visible (canvas stays hidden)
+      depthImg.onerror = function () { /* depth map not found — static photo remains visible */ };
       depthImg.src = 'profile-depth.png';
     }
 
