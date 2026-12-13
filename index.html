@@ -5034,8 +5034,7 @@
       '  v_uv = a_p * 0.5 + 0.5;',
       '  gl_Position = vec4(a_p, 0.0, 1.0);',
       '}'
-    ].join('
-');
+    ].join('\n');
 
     var FS = [
       'precision mediump float;',
@@ -5048,8 +5047,7 @@
       '  vec2 uv = clamp(v_uv - u_shift * d, 0.001, 0.999);',
       '  gl_FragColor = texture2D(u_photo, uv);',
       '}'
-    ].join('
-');
+    ].join('\n');
 
     function init() {
       var canvas = document.getElementById('depthCanvas');
