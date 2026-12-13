@@ -571,64 +571,7 @@
       height: 12px
     }
 
-    /* ── CV dropdown ── */
-    .cv-wrap {
-      position: relative
-    }
-
-    .cv-chev {
-      width: 10px !important;
-      height: 10px !important;
-      transition: transform .2s ease;
-      flex-shrink: 0
-    }
-
-    .cv-wrap.open .cv-chev {
-      transform: rotate(180deg)
-    }
-
-    .cv-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      background: var(--bg);
-      border: 1px solid var(--border2);
-      border-radius: 11px;
-      padding: 5px;
-      min-width: 162px;
-      box-shadow: 0 8px 28px rgba(0,0,0,.13);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-6px) scale(.98);
-      transition: opacity .15s ease, transform .15s ease;
-      z-index: 999
-    }
-
-    .cv-menu.open {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0) scale(1)
-    }
-
-    .cv-opt {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 11px;
-      border-radius: 7px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 12.5px;
-      font-family: 'Satoshi', sans-serif;
-      font-weight: 500;
-      transition: background .12s;
-      white-space: nowrap
-    }
-
-    .cv-opt:hover {
-      background: var(--bg2)
-    }
-
+    /* ── CV lang badge (mob-nav + CV modal) ── */
     .cv-opt-lang {
       font-family: 'DM Mono', monospace;
       font-size: 10px;
@@ -639,6 +582,167 @@
       border-radius: 4px;
       padding: 1px 5px;
       flex-shrink: 0
+    }
+
+    /* ── CV DOWNLOAD MODAL ── */
+    .cv-modal-ov {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s, visibility .25s;
+    }
+
+    .cv-modal-ov.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cv-modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .13);
+      transform: translateY(10px) scale(.98);
+      opacity: 0;
+      transition: transform .28s cubic-bezier(.23, 1, .32, 1), opacity .25s;
+    }
+
+    .cv-modal-ov.open .cv-modal {
+      transform: none;
+      opacity: 1;
+    }
+
+    .cv-modal-head {
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-modal-title {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--text);
+    }
+
+    .cv-modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border2);
+      background: transparent;
+      color: var(--text3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s, border-color .15s, color .15s;
+      flex-shrink: 0;
+    }
+
+    .cv-modal-close:hover {
+      background: var(--bg2);
+      border-color: var(--border3);
+      color: var(--text);
+    }
+
+    .cv-modal-close svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .cv-modal-body {
+      padding: 16px 16px 20px;
+    }
+
+    .cv-modal-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text3);
+      letter-spacing: .04em;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .cv-modal-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cv-modal-opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border2);
+      text-decoration: none;
+      color: var(--text);
+      background: transparent;
+      transition: background .15s, border-color .15s, transform .15s;
+      cursor: pointer;
+    }
+
+    .cv-modal-opt:hover {
+      background: var(--bg2);
+      border-color: var(--border3);
+      transform: translateY(-1px);
+    }
+
+    .cv-modal-opt:active {
+      transform: translateY(0);
+    }
+
+    .cv-modal-opt .cv-opt-lang {
+      font-size: 11px;
+      padding: 2px 7px;
+    }
+
+    .cv-modal-opt-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cv-modal-opt-name {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+
+    .cv-modal-opt-hint {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: .06em;
+    }
+
+    .cv-modal-dl-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--text3);
+      flex-shrink: 0;
+      transition: color .15s;
+    }
+
+    .cv-modal-opt:hover .cv-modal-dl-icon {
+      color: var(--text);
     }
 
     /* ── LANGUAGE SWITCHER ── */
@@ -3257,10 +3361,7 @@
         flex: 1 1 100%
       }
 
-      /* Hide chevron on small phones to save nav space */
-      .cv-chev {
-        display: none
-      }
+
     }
 
     /* ── 390px — iPhone 14 standard ── */
@@ -3649,27 +3750,14 @@
       <a href="#contact" class="nl" data-i18n="nav.contact">Contact</a>
     </div>
     <div class="nav-right">
-      <div class="cv-wrap" id="cvwrap">
-        <button class="cv-btn" id="cvbtn" aria-label="Download CV" aria-haspopup="true" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span data-i18n="nav.cvBtn">Download CV</span>
-          <svg class="cv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="cv-menu" id="cvmenu" role="menu" aria-hidden="true">
-          <a href="Mohcine_Laghmich_CV_EN.pdf" download="Mohcine_Laghmich_CV_EN.pdf" class="cv-opt" role="menuitem">
-            <span class="cv-opt-lang">EN</span>
-            <span data-i18n="nav.cvEN">English</span>
-          </a>
-          <a href="Mohcine_Laghmich_CV_FR.pdf" download="Mohcine_Laghmich_CV_FR.pdf" class="cv-opt" role="menuitem">
-            <span class="cv-opt-lang">FR</span>
-            <span data-i18n="nav.cvFR">French</span>
-          </a>
-        </div>
-      </div>
+      <button class="cv-btn" id="cvbtn" aria-label="Download CV" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span data-i18n="nav.cvBtn">Download CV</span>
+      </button>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
         <button class="lang-btn active" data-lang="en">EN</button>
         <button class="lang-btn" data-lang="fr">FR</button>
@@ -4095,7 +4183,7 @@
       /* ─── TRANSLATIONS ─── */
       const translations = {
         en: {
-          nav: { about: "About", skills: "Skills", projects: "Projects", experience: "Experience", contact: "Contact", cvBtn: "Download CV", cvEN: "English", cvFR: "French" },
+          nav: { about: "About", skills: "Skills", projects: "Projects", experience: "Experience", contact: "Contact", cvBtn: "Download CV", cvEN: "English", cvFR: "French", cvModalTitle: "Download My CV", cvModalSub: "Choose your preferred language" },
           hero: {
             badge: "Open to opportunities &nbsp;&middot;&nbsp; Tangier, Morocco",
             title: "Building modern<br>web &amp; <span class='h-title-light'>mobile</span><br>experiences.",
@@ -4165,7 +4253,7 @@
           footer: { sub: "Tangier, Morocco &middot; Full Stack Developer" }
         },
         fr: {
-          nav: { about: "À propos", skills: "Compétences", projects: "Projets", experience: "Expérience", contact: "Contact", cvBtn: "Télécharger CV", cvEN: "Anglais", cvFR: "Français" },
+          nav: { about: "À propos", skills: "Compétences", projects: "Projets", experience: "Expérience", contact: "Contact", cvBtn: "Télécharger CV", cvEN: "Anglais", cvFR: "Français", cvModalTitle: "Télécharger mon CV", cvModalSub: "Choisissez votre langue" },
           hero: {
             badge: "Disponible &nbsp;&middot;&nbsp; Tanger, Maroc",
             title: "Créer des expériences<br>web &amp; <span class='h-title-light'>mobile</span><br>modernes.",
@@ -4455,42 +4543,43 @@
       }, { threshold: .5 });
       document.querySelectorAll('[data-cnt]').forEach(el => cO.observe(el));
 
-      /* ─── CV DOWNLOAD DROPDOWN ─── */
-      const cvWrap = document.getElementById('cvwrap');
+      /* ─── CV DOWNLOAD MODAL ─── */
       const cvBtn = document.getElementById('cvbtn');
-      const cvMenu = document.getElementById('cvmenu');
+      const cvModal = document.getElementById('cvModal');
+      const cvModalClose = document.getElementById('cvModalClose');
 
-      function closeCvMenu() {
-        cvWrap.classList.remove('open');
-        cvMenu.classList.remove('open');
-        cvBtn.setAttribute('aria-expanded', 'false');
-        cvMenu.setAttribute('aria-hidden', 'true');
+      function openCvModal() {
+        cvModal.classList.add('open');
+        cvModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => cvModalClose.focus(), 50);
       }
 
-      cvBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = cvWrap.classList.contains('open');
-        if (isOpen) {
-          closeCvMenu();
-        } else {
-          cvWrap.classList.add('open');
-          cvMenu.classList.add('open');
-          cvBtn.setAttribute('aria-expanded', 'true');
-          cvMenu.setAttribute('aria-hidden', 'false');
-        }
+      function closeCvModal() {
+        cvModal.classList.remove('open');
+        cvModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        cvBtn.focus();
+      }
+
+      cvBtn.addEventListener('click', openCvModal);
+
+      cvModalClose.addEventListener('click', closeCvModal);
+
+      cvModal.addEventListener('click', (e) => {
+        if (e.target === cvModal) closeCvModal();
       });
 
-      document.addEventListener('click', closeCvMenu);
-
-      cvMenu.querySelectorAll('.cv-opt').forEach(opt => {
+      cvModal.querySelectorAll('.cv-modal-opt').forEach(opt => {
         opt.addEventListener('click', () => {
           showToast(_T().contact.toastDownload, 'success');
+          setTimeout(closeCvModal, 350);
         });
       });
 
-      /* Escape key closes the menu */
+      /* Escape key closes CV modal */
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeCvMenu();
+        if (e.key === 'Escape' && cvModal.classList.contains('open')) closeCvModal();
       });
 
       /* ─── EMAIL LINK ─── */
@@ -5137,6 +5226,49 @@
     }
   })();
   </script>
+  <!-- CV DOWNLOAD MODAL -->
+  <div class="cv-modal-ov" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" aria-hidden="true">
+    <div class="cv-modal" id="cvModalBox">
+      <div class="cv-modal-head">
+        <span class="cv-modal-title" id="cvModalTitle" data-i18n="nav.cvModalTitle">Download My CV</span>
+        <button class="cv-modal-close" id="cvModalClose" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cv-modal-body">
+        <p class="cv-modal-sub" data-i18n="nav.cvModalSub">Choose your preferred language</p>
+        <div class="cv-modal-opts">
+          <a href="Mohcine_Laghmich_CV_EN.pdf" download="Mohcine_Laghmich_CV_EN.pdf" class="cv-modal-opt" id="cvOptEN">
+            <span class="cv-opt-lang">EN</span>
+            <div class="cv-modal-opt-info">
+              <span class="cv-modal-opt-name" data-i18n="nav.cvEN">English</span>
+              <span class="cv-modal-opt-hint">PDF</span>
+            </div>
+            <svg class="cv-modal-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
+          <a href="Mohcine_Laghmich_CV_FR.pdf" download="Mohcine_Laghmich_CV_FR.pdf" class="cv-modal-opt" id="cvOptFR">
+            <span class="cv-opt-lang">FR</span>
+            <div class="cv-modal-opt-info">
+              <span class="cv-modal-opt-name" data-i18n="nav.cvFR">Français</span>
+              <span class="cv-modal-opt-hint">PDF</span>
+            </div>
+            <svg class="cv-modal-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 
 </html>
