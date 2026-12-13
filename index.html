@@ -606,14 +606,15 @@
 
     .cv-modal {
       width: 100%;
-      max-width: 400px;
+      max-width: 500px;
       background: var(--bg);
       border: 1px solid var(--border2);
-      border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, .13);
-      transform: translateY(10px) scale(.98);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .07), 0 32px 80px rgba(0, 0, 0, .14);
+      overflow: hidden;
+      transform: translateY(20px) scale(.96);
       opacity: 0;
-      transition: transform .28s cubic-bezier(.23, 1, .32, 1), opacity .25s;
+      transition: transform .4s cubic-bezier(.16, 1, .3, 1), opacity .3s;
     }
 
     .cv-modal-ov.open .cv-modal {
@@ -622,24 +623,40 @@
     }
 
     .cv-modal-head {
-      padding: 20px 20px 16px;
+      padding: 24px 24px 20px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 16px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .cv-modal-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .cv-modal-title {
       font-family: 'Cabinet Grotesk', sans-serif;
-      font-size: 17px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -.02em;
+      letter-spacing: -.03em;
+      line-height: 1.1;
       color: var(--text);
     }
 
+    .cv-modal-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text3);
+      letter-spacing: .04em;
+      margin: 0;
+    }
+
     .cv-modal-close {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       border: 1px solid var(--border2);
       background: transparent;
@@ -664,46 +681,45 @@
     }
 
     .cv-modal-body {
-      padding: 16px 16px 20px;
-    }
-
-    .cv-modal-sub {
-      font-family: 'DM Mono', monospace;
-      font-size: 10.5px;
-      color: var(--text3);
-      letter-spacing: .04em;
-      text-align: center;
-      margin-bottom: 14px;
+      padding: 20px;
     }
 
     .cv-modal-opts {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .cv-modal-opt {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 14px;
-      padding: 14px 16px;
-      border-radius: 11px;
+      padding: 20px;
+      border-radius: 14px;
       border: 1px solid var(--border2);
       text-decoration: none;
       color: var(--text);
       background: transparent;
-      transition: background .15s, border-color .15s, transform .15s;
+      transition: background .2s, border-color .2s, transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s;
       cursor: pointer;
     }
 
     .cv-modal-opt:hover {
       background: var(--bg2);
       border-color: var(--border3);
-      transform: translateY(-1px);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .09);
     }
 
     .cv-modal-opt:active {
-      transform: translateY(0);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .07);
+    }
+
+    .cv-opt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .cv-modal-opt .cv-opt-lang {
@@ -711,37 +727,61 @@
       padding: 2px 7px;
     }
 
-    .cv-modal-opt-info {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .cv-modal-opt-name {
-      font-family: 'Cabinet Grotesk', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -.01em;
-    }
-
-    .cv-modal-opt-hint {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      color: var(--text3);
-      letter-spacing: .06em;
-    }
-
     .cv-modal-dl-icon {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       color: var(--text3);
       flex-shrink: 0;
-      transition: color .15s;
+      transition: color .2s, transform .2s;
     }
 
     .cv-modal-opt:hover .cv-modal-dl-icon {
       color: var(--text);
+      transform: translateY(2px);
+    }
+
+    .cv-modal-opt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cv-modal-opt-name {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    .cv-modal-opt-desc {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: .02em;
+      line-height: 1.5;
+    }
+
+    .cv-opt-pdf {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--text3);
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      padding: 2px 6px;
+      letter-spacing: .06em;
+      align-self: flex-start;
+    }
+
+    @media (max-width: 540px) {
+      .cv-modal { border-radius: 16px; }
+      .cv-modal-head { padding: 20px 20px 16px; }
+      .cv-modal-title { font-size: 17px; }
+      .cv-modal-body { padding: 16px; }
+      .cv-modal-opts { grid-template-columns: 1fr; gap: 10px; }
+      .cv-modal-opt { padding: 16px; gap: 12px; }
     }
 
     /* ── LANGUAGE SWITCHER ── */
@@ -4177,7 +4217,7 @@
       /* ─── TRANSLATIONS ─── */
       const translations = {
         en: {
-          nav: { about: "About", skills: "Skills", projects: "Projects", experience: "Experience", contact: "Contact", cvBtn: "Download CV", cvEN: "English", cvFR: "French", cvModalTitle: "Download My CV", cvModalSub: "Choose your preferred language" },
+          nav: { about: "About", skills: "Skills", projects: "Projects", experience: "Experience", contact: "Contact", cvBtn: "Download CV", cvEN: "English CV", cvFR: "CV Français", cvModalTitle: "Choose your CV", cvModalSub: "Select your preferred language", cvENDesc: "Mohcine Laghmich — Junior Full Stack Developer", cvFRDesc: "Mohcine Laghmich — Junior Full Stack Developer" },
           hero: {
             badge: "Open to opportunities &nbsp;&middot;&nbsp; Tangier, Morocco",
             title: "Building modern<br>web &amp; <span class='h-title-light'>mobile</span><br>experiences.",
@@ -4247,7 +4287,7 @@
           footer: { sub: "Tangier, Morocco &middot; Full Stack Developer" }
         },
         fr: {
-          nav: { about: "À propos", skills: "Compétences", projects: "Projets", experience: "Expérience", contact: "Contact", cvBtn: "Télécharger CV", cvEN: "Anglais", cvFR: "Français", cvModalTitle: "Télécharger mon CV", cvModalSub: "Choisissez votre langue" },
+          nav: { about: "À propos", skills: "Compétences", projects: "Projets", experience: "Expérience", contact: "Contact", cvBtn: "Télécharger CV", cvEN: "English CV", cvFR: "CV Français", cvModalTitle: "Choisissez votre CV", cvModalSub: "Sélectionnez votre langue préférée", cvENDesc: "Mohcine Laghmich — Junior Full Stack Developer", cvFRDesc: "Mohcine Laghmich — Développeur Full Stack Junior" },
           hero: {
             badge: "Disponible &nbsp;&middot;&nbsp; Tanger, Maroc",
             title: "Créer des expériences<br>web &amp; <span class='h-title-light'>mobile</span><br>modernes.",
@@ -5223,7 +5263,10 @@
   <div class="cv-modal-ov" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" aria-hidden="true">
     <div class="cv-modal" id="cvModalBox">
       <div class="cv-modal-head">
-        <span class="cv-modal-title" id="cvModalTitle" data-i18n="nav.cvModalTitle">Download My CV</span>
+        <div class="cv-modal-head-text">
+          <span class="cv-modal-title" id="cvModalTitle" data-i18n="nav.cvModalTitle">Choose your CV</span>
+          <span class="cv-modal-sub" data-i18n="nav.cvModalSub">Select your preferred language</span>
+        </div>
         <button class="cv-modal-close" id="cvModalClose" aria-label="Close modal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -5231,31 +5274,36 @@
         </button>
       </div>
       <div class="cv-modal-body">
-        <p class="cv-modal-sub" data-i18n="nav.cvModalSub">Choose your preferred language</p>
         <div class="cv-modal-opts">
-          <a href="Mohcine_Laghmich_CV_EN.pdf" download="Mohcine_Laghmich_CV_EN.pdf" class="cv-modal-opt" id="cvOptEN">
-            <span class="cv-opt-lang">EN</span>
-            <div class="cv-modal-opt-info">
-              <span class="cv-modal-opt-name" data-i18n="nav.cvEN">English</span>
-              <span class="cv-modal-opt-hint">PDF</span>
+          <a href="Mohcine_Laghmich_CV_EN.pdf" download="Mohcine_Laghmich_CV_EN.pdf" class="cv-modal-opt" id="cvOptEN" aria-label="Download English CV">
+            <div class="cv-opt-top">
+              <span class="cv-opt-lang">EN</span>
+              <svg class="cv-modal-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
             </div>
-            <svg class="cv-modal-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
+            <div class="cv-modal-opt-info">
+              <span class="cv-modal-opt-name" data-i18n="nav.cvEN">English CV</span>
+              <span class="cv-modal-opt-desc" data-i18n="nav.cvENDesc">Mohcine Laghmich — Junior Full Stack Developer</span>
+            </div>
+            <span class="cv-opt-pdf">PDF</span>
           </a>
-          <a href="Mohcine_Laghmich_CV_FR.pdf" download="Mohcine_Laghmich_CV_FR.pdf" class="cv-modal-opt" id="cvOptFR">
-            <span class="cv-opt-lang">FR</span>
-            <div class="cv-modal-opt-info">
-              <span class="cv-modal-opt-name" data-i18n="nav.cvFR">Français</span>
-              <span class="cv-modal-opt-hint">PDF</span>
+          <a href="Mohcine_Laghmich_CV_FR.pdf" download="Mohcine_Laghmich_CV_FR.pdf" class="cv-modal-opt" id="cvOptFR" aria-label="Download French CV">
+            <div class="cv-opt-top">
+              <span class="cv-opt-lang">FR</span>
+              <svg class="cv-modal-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
             </div>
-            <svg class="cv-modal-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
+            <div class="cv-modal-opt-info">
+              <span class="cv-modal-opt-name" data-i18n="nav.cvFR">CV Français</span>
+              <span class="cv-modal-opt-desc" data-i18n="nav.cvFRDesc">Mohcine Laghmich — Développeur Full Stack Junior</span>
+            </div>
+            <span class="cv-opt-pdf">PDF</span>
           </a>
         </div>
       </div>
