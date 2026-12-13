@@ -116,7 +116,6 @@
       font-family: 'Satoshi', sans-serif;
       font-weight: 400;
       overflow-x: hidden;
-      cursor: none;
       line-height: 1.6;
       /* Prevent tap highlight on mobile */
       -webkit-tap-highlight-color: transparent;
@@ -127,50 +126,6 @@
       display: block;
       max-width: 100%;
       height: auto
-    }
-
-    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   CUSTOM CURSOR — minimal premium
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-    #cur {
-      position: fixed;
-      z-index: 99999;
-      top: 0;
-      left: 0;
-      pointer-events: none
-    }
-
-    #cd {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #111;
-      position: absolute;
-      transform: translate(-50%, -50%);
-      transition: transform .1s, width .25s, height .25s, background .2s;
-    }
-
-    #cr {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.22);
-      position: absolute;
-      transform: translate(-50%, -50%);
-      transition: width .4s cubic-bezier(.23, 1, .32, 1),
-        height .4s cubic-bezier(.23, 1, .32, 1),
-        border-color .3s;
-    }
-
-    body.ch #cr {
-      width: 48px;
-      height: 48px;
-      border-color: rgba(0, 0, 0, 0.38)
-    }
-
-    body.ch #cd {
-      width: 4px;
-      height: 4px
     }
 
     /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -2088,6 +2043,17 @@
       margin-bottom: 16px;
     }
 
+    .exp-hl-desc {
+      font-size: 12.5px;
+      color: var(--text2);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .exp-hl-stack {
+      margin-top: 4px;
+    }
+
     .exp-hl-list {
       list-style: none;
     }
@@ -2891,13 +2857,6 @@
 
     /* ── Mobile 600px ── */
     @media(max-width:600px) {
-      body {
-        cursor: auto
-      }
-
-      #cur {
-        display: none
-      }
 
       /* ── Nav ── */
       nav {
@@ -3634,11 +3593,6 @@
 
 <body>
 
-  <!-- Cursor -->
-  <div id="cur">
-    <div id="cd"></div>
-    <div id="cr"></div>
-  </div>
   <!-- Progress -->
   <div id="prog"></div>
   <!-- Toast -->
@@ -4083,11 +4037,13 @@
           <div class="exp-hl-co">BioSky</div>
           <div class="exp-hl-date" data-i18n="experience.intDate">June 2026</div>
           <hr class="exp-hl-sep">
-          <ul class="exp-hl-list">
-            <li data-i18n="experience.intLi1">Built a PHP/MySQL dashboard to manage employees, invoices, and reports</li>
-            <li data-i18n="experience.intLi2">Installed and configured Windows 11, software suites, and Microsoft Office</li>
-            <li data-i18n="experience.intLi3">Managed network printers, provided user support, and resolved IT issues</li>
-          </ul>
+          <p class="exp-hl-desc" data-i18n="experience.hlDesc">Internal tool for managing employees, invoices and reports</p>
+          <div class="ptags exp-hl-stack">
+            <span class="ptag">PHP</span>
+            <span class="ptag">MySQL</span>
+            <span class="ptag">HTML/CSS</span>
+            <span class="ptag">JavaScript</span>
+          </div>
         </div>
       </div>
     </div>
@@ -4256,6 +4212,7 @@
             intDate: "June 2026",
             intTitle: "IT Intern — End-of-Studies Internship",
             intSub: "BioSky · Accounting &amp; Business Management · Tangier, Morocco",
+            hlDesc: "Internal tool for managing employees, invoices and reports",
             intLi1: "Built a PHP/MySQL dashboard to manage employees, invoices, and reports",
             intLi2: "Installed and configured Windows 11, software suites, and Microsoft Office",
             intLi3: "Managed network printers, provided user support, and resolved IT issues",
@@ -4326,6 +4283,7 @@
             intDate: "Juin 2026",
             intTitle: "Stagiaire Informatique — Stage de Fin d'Études",
             intSub: "BioSky · Comptabilité et gestion d'entreprises · Tanger, Maroc",
+            hlDesc: "Outil interne pour la gestion des employés, des factures et des rapports",
             intLi1: "Conception d'un tableau de bord PHP/MySQL pour la gestion des employés, des factures et des rapports",
             intLi2: "Installation et configuration de Windows 11, des logiciels et de Microsoft Office",
             intLi3: "Gestion des imprimantes réseau, assistance aux utilisateurs et dépannage informatique",
@@ -4477,25 +4435,6 @@
       document.querySelectorAll('.mob-nav-link, .mob-cv-opt').forEach(l => l.addEventListener('click', closeMobNav));
       mobNav && mobNav.addEventListener('click', e => { if (e.target === mobNav) closeMobNav(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobNav && mobNav.classList.contains('open')) closeMobNav(); });
-
-      /* ─── CURSOR ─── */
-      const cD = document.getElementById('cd'), cR = document.getElementById('cr');
-      let mx = 0, my = 0, rx = 0, ry = 0;
-      if (!isMobile) {
-        document.addEventListener('mousemove', e => {
-          mx = e.clientX; my = e.clientY;
-          cD.style.left = mx + 'px'; cD.style.top = my + 'px';
-        });
-        (function ac() {
-          rx += (mx - rx) * .11; ry += (my - ry) * .11;
-          cR.style.left = rx + 'px'; cR.style.top = ry + 'px';
-          requestAnimationFrame(ac);
-        })();
-        document.querySelectorAll('a,button,.pcard,.sk-card,.acard,.ecard,.fi,.fta').forEach(el => {
-          el.addEventListener('mouseenter', () => document.body.classList.add('ch'));
-          el.addEventListener('mouseleave', () => document.body.classList.remove('ch'));
-        });
-      }
 
       /* ─── SCROLL PROGRESS + ACTIVE NAV ─── */
       const prog = document.getElementById('prog'), navEl = document.getElementById('nav');
@@ -4653,7 +4592,7 @@
       const sg = document.getElementById('skgrid');
       skills.forEach((s, i) => {
         const el = document.createElement('div');
-        el.className = 'sk-card rv'; el.style.transitionDelay = (i * .045) + 's';
+        el.className = 'sk-card rv'; el.style.transitionDelay = (i * 0.01) + 's';
         const _cat = (_T().skills.cats[s.c] || s.c);
         el.innerHTML = `<div class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${s.svg}</svg></div><div class="sk-name">${s.n}</div><div class="sk-cat">${_cat}</div>`;
         sg.appendChild(el); rvO.observe(el);
@@ -4701,15 +4640,13 @@
           gh: 'github.com/laghmichmohcine6-coder/Studify',
           private: false,
           category: ['frontend'],
-          // TODO (Mohcine): Review StudySphere description — write what you actually built:
-          // what was the project goal, what specific features did YOU build, what was the team setup?
           en: {
-            desc: 'Collaborative student platform — study groups, resource sharing, and events management.',
-            full: 'A collaborative platform for students to form study groups, share resources, and manage events. Features a full multi-page site with courses, help centre, pricing, and community features.'
+            desc: 'Collaborative student platform for study groups, resource sharing and event management, built as a team project.',
+            full: 'Collaborative student platform for study groups, resource sharing and event management, built as a team project.'
           },
           fr: {
-            desc: "Plateforme collaborative étudiante — groupes d'étude, partage de ressources et gestion d'événements.",
-            full: "Une plateforme collaborative pour les étudiants pour former des groupes d'étude, partager des ressources et gérer des événements. Site multi-pages complet avec cours, centre d'aide, tarification et fonctionnalités communautaires."
+            desc: "Plateforme étudiante collaborative pour les groupes d'étude, le partage de ressources et la gestion d'événements, réalisée en équipe.",
+            full: "Plateforme étudiante collaborative pour les groupes d'étude, le partage de ressources et la gestion d'événements, réalisée en équipe."
           },
           tags: ['HTML', 'CSS', 'JavaScript'],
           img: 'img/studify.PNG', imgCls: 'pimg-studysphere'
